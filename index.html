@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASIO | Timeless Precision & Innovation</title>
+  <style>
+    /* =========================================
+       1. CSS VARIABLES & RESET
+       ========================================= */
+    :root {
+      --bg-dark: #0b0d10;
+      --bg-card: #151921;
+      --bg-card-hover: #1c222d;
+      --accent-blue: #0066cc;
+      --accent-red: #e60012; /* G-Shock Red */
+      --accent-gold: #d4af37; /* Edifice / Vintage Gold */
+      --text-main: #f4f6f8;
+      --text-muted: #9aa5b4;
+      --transition-smooth: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       2. KEYFRAME ANIMATIONS
+       ========================================= */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 25px rgba(0, 102, 204, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 45px rgba(0, 102, 204, 0.6);
+      }
+    }
+
+    @keyframes rotateSecondHand {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatWatch {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1.5deg); }
+    }
+
+    @keyframes lcdBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+
+    /* =========================================
+       3. NAVIGATION BAR
+       ========================================= */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 13, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition-smooth);
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #ffffff;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .logo::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--accent-blue);
+      transition: width 0.35s ease;
+    }
+
+    .logo:hover::after {
+      width: 100%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    nav a::before {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--accent-red);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover::before {
+      width: 100%;
+    }
+
+    /* =========================================
+       4. HERO SECTION WITH LIVE CSS WATCH DIAL
+       ========================================= */
+    .hero {
+      min-height: 100vh;
+      padding: 7rem 6% 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+      background: radial-gradient(circle at 75% 45%, #162238 0%, var(--bg-dark) 65%);
+    }
+
+    .hero-text {
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(230, 0, 18, 0.15);
+      border: 1px solid var(--accent-red);
+      color: #ff4d5a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #ffffff, #5ca8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #fff;
+      border: 1px solid var(--accent-blue);
+    }
+
+    .btn-primary:hover {
+      background: #0052a3;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 102, 204, 0.45);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-3px);
+    }
+
+    /* Pure CSS Animated Watch Dial */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: floatWatch 5s ease-in-out infinite;
+    }
+
+    .watch-bezel {
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #232834, #0e1015);
+      border: 10px solid #2b313e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      animation: pulseGlow 4s infinite;
+    }
+
+    .watch-dial {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #18202c 0%, #090b0e 100%);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dial-brand {
+      position: absolute;
+      top: 48px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .dial-sub {
+      position: absolute;
+      top: 68px;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .lcd-box {
+      position: absolute;
+      bottom: 52px;
+      background: #7c8b78;
+      color: #111810;
+      font-family: "Courier New", monospace;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 3px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .lcd-colon {
+      animation: lcdBlink 1s infinite;
+    }
+
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: bottom center;
+      border-radius: 4px;
+    }
+
+    .hour-hand {
+      width: 6px;
+      height: 62px;
+      background: #ffffff;
+      transform: translateX(-50%) rotate(305deg);
+    }
+
+    .minute-hand {
+      width: 4px;
+      height: 92px;
+      background: #5ca8ff;
+      transform: translateX(-50%) rotate(55deg);
+    }
+
+    .second-hand {
+      width: 2px;
+      height: 108px;
+      background: var(--accent-red);
+      margin-left: -1px;
+      animation: rotateSecondHand 60s linear infinite;
+    }
+
+    .center-pin {
+      width: 14px;
+      height: 14px;
+      background: var(--accent-red);
+      border: 3px solid #fff;
+      border-radius: 50%;
+      z-index: 5;
+    }
+
+    /* =========================================
+       5. CATEGORY TABS (PURE CSS FILTERING)
+       ========================================= */
+    .catalog {
+      padding: 5rem 6%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Hide Radio Inputs */
+    input[name="category"] {
+      display: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .filter-tabs label {
+      padding: 0.6rem 1.4rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      color: var(--text-muted);
+    }
+
+    .filter-tabs label:hover {
+      border-color: var(--accent-blue);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Active Tab States */
+    #tab-all:checked ~ .filter-tabs label[for="tab-all"],
+    #tab-gshock:checked ~ .filter-tabs label[for="tab-gshock"],
+    #tab-edifice:checked ~ .filter-tabs label[for="tab-edifice"],
+    #tab-vintage:checked ~ .filter-tabs label[for="tab-vintage"],
+    #tab-protrek:checked ~ .filter-tabs label[for="tab-protrek"] {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+    }
+
+    /* =========================================
+       6. WATCH GRID & CARD TRANSITIONS
+       ========================================= */
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+
+    .watch-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Subtle Shine Sweep Transition on Hover */
+    .watch-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.06),
+        transparent
+      );
+      transition: left 0.65s ease;
+    }
+
+    .watch-card:hover::before {
+      left: 130%;
+    }
+
+    .watch-card:hover {
+      transform: translateY(-10px) scale(1.015);
+      background: var(--bg-card-hover);
+      border-color: rgba(92, 168, 255, 0.4);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .series-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      align-self: flex-start;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag-gshock { background: rgba(230, 0, 18, 0.18); color: #ff5c69; }
+    .tag-edifice { background: rgba(0, 102, 204, 0.2); color: #66b2ff; }
+    .tag-vintage { background: rgba(212, 175, 55, 0.18); color: #f0cf65; }
+    .tag-protrek { background: rgba(46, 204, 113, 0.18); color: #58e694; }
+
+    /* Stylized CSS Watch Illustration inside Card */
+    .watch-preview {
+      height: 170px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .watch-card:hover .watch-preview {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .mini-case {
+      width: 115px;
+      height: 115px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #2c323f, #11141a);
+      border: 4px solid #3c4454;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .mini-case.round { border-radius: 50%; }
+    .mini-case.gold {
+      background: linear-gradient(145deg, #d4af37, #8a6d1b);
+      border-color: #f3d778;
+    }
+
+    .mini-screen {
+      width: 76px;
+      height: 62px;
+      background: #141922;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #66b2ff;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .mini-case.gold .mini-screen {
+      background: #8e9b82;
+      color: #141a12;
+    }
+
+    .watch-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .watch-specs {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1rem;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .card-btn {
+      background: transparent;
+      border: 1px solid var(--accent-blue);
+      color: #66b2ff;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .watch-card:hover .card-btn {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* Pure CSS Category Filtering Logic */
+    #tab-gshock:checked ~ .watch-grid .watch-card:not([data-cat="gshock"]),
+    #tab-edifice:checked ~ .watch-grid .watch-card:not([data-cat="edifice"]),
+    #tab-vintage:checked ~ .watch-grid .watch-card:not([data-cat="vintage"]),
+    #tab-protrek:checked ~ .watch-grid .watch-card:not([data-cat="protrek"]) {
+      display: none;
+    }
+
+    /* =========================================
+       7. TECHNOLOGY FEATURES SECTION
+       ========================================= */
+    .features {
+      padding: 4.5rem 6%;
+      background: #0f1218;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .feature-box {
+      padding: 1.8rem;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border-left: 3px solid var(--accent-blue);
+      transition: var(--transition-smooth);
+    }
+
+    .feature-box:hover {
+      transform: translateX(8px);
+      border-left-color: var(--accent-red);
+    }
+
+    .feature-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       8. FOOTER
+       ========================================= */
+    footer {
+      text-align: center;
+      padding: 2.5rem 6%;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 6.5rem;
+      }
+      .hero p { margin: 0 auto 2rem; }
+      .btn-group { justify-content: center; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <a href="#" class="logo">CASIO</a>
+    <nav>
+      <ul>
+        <li><a href="#collections">All Watches</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#about">Heritage</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge">Absolute Toughness & Precision</span>
+      <h1>Engineered for <span>Every Second</span></h1>
+      <p>
+        Explore the complete universe of Casio timepieces—from shock-resistant G-SHOCK icons and solar-powered EDIFICE chronographs to timeless VINTAGE digital classics.
+      </p>
+      <div class="btn-group">
+        <a href="#collections" class="btn btn-primary">Explore Collection</a>
+        <a href="#technology" class="btn btn-outline">Core Tech</a>
+      </div>
+    </div>
+
+    <!-- Animated CSS Analog-Digital Watch -->
+    <div class="hero-visual">
+      <div class="watch-bezel">
+        <div class="watch-dial">
+          <span class="dial-brand">CASIO</span>
+          <span class="dial-sub">G-SHOCK • WR20BAR</span>
+          <div class="hand hour-hand"></div>
+          <div class="hand minute-hand"></div>
+          <div class="hand second-hand"></div>
+          <div class="center-pin"></div>
+          <div class="lcd-box">10<span class="lcd-colon">:</span>08</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL WATCHES COLLECTION -->
+  <section id="collections" class="catalog">
+    <div class="section-header">
+      <h2>All Casio Collections</h2>
+      <p>Select a series below to filter models</p>
+    </div>
+
+    <!-- Pure CSS Radio Filter Controls -->
+    <input type="radio" name="category" id="tab-all" checked />
+    <input type="radio" name="category" id="tab-gshock" />
+    <input type="radio" name="category" id="tab-edifice" />
+    <input type="radio" name="category" id="tab-vintage" />
+    <input type="radio" name="category" id="tab-protrek" />
+
+    <div class="filter-tabs">
+      <label for="tab-all">All Series (8)</label>
+      <label for="tab-gshock">G-SHOCK</label>
+      <label for="tab-edifice">EDIFICE</label>
+      <label for="tab-vintage">VINTAGE</label>
+      <label for="tab-protrek">PRO TREK</label>
+    </div>
+
+    <!-- Watch Cards Grid -->
+    <div class="watch-grid">
+      <!-- 1. G-SHOCK GA-2100 -->
+      <article class="watch-card" data-cat="gshock">
+        <div>
+          <span class="series-tag tag-gshock">G-SHOCK</span>
+          <div class="watch-preview">
+            <div class="mini-case">
+              <div class="mini-screen">GA-2100<br/>CARBON</div>
+            </div>
+          </div>
+          <h3 class="watch-title">GA-2100-1A1 "CasiOak"</h3>
+          <p class="watch-specs">Carbon Core Guard • 200M Water Resistance • Octagonal Bezel</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹8,995</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+
+      <!-- 2. G-SHOCK DW-5600 -->
+      <article class="watch-card" data-cat="gshock">
+        <div>
+          <span class="series-tag tag-gshock">G-SHOCK ORIGIN</span>
+          <div class="watch-preview">
+            <div class="mini-case">
+              <div class="mini-screen">10:58:50<br/>SUN 30</div>
+            </div>
+          </div>
+          <h3 class="watch-title">DW-5600UE-1</h3>
+          <p class="watch-specs">Iconic Square Case • EL Backlight • Multi-Function Alarm</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹7,495</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+
+      <!-- 3. EDIFICE EQB-1100 -->
+      <article class="watch-card" data-cat="edifice">
+        <div>
+          <span class="series-tag tag-edifice">EDIFICE</span>
+          <div class="watch-preview">
+            <div class="mini-case round">
+              <div class="mini-screen">SOLAR<br/>BLE 5.0</div>
+            </div>
+          </div>
+          <h3 class="watch-title">ECB-950DB-1A</h3>
+          <p class="watch-specs">Tough Solar • Smartphone Link • Tachymeter Stainless Steel</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹16,995</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+
+      <!-- 4. EDIFICE EFR-S108D -->
+      <article class="watch-card" data-cat="edifice">
+        <div>
+          <span class="series-tag tag-edifice">EDIFICE SLIM</span>
+          <div class="watch-preview">
+            <div class="mini-case round">
+              <div class="mini-screen">7.8mm<br/>SAPPHIRE</div>
+            </div>
+          </div>
+          <h3 class="watch-title">EFR-S108D-2AV</h3>
+          <p class="watch-specs">Ultra-Slim 7.8mm Profile • Scratch-Resistant Sapphire Crystal</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹11,495</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+
+      <!-- 5. VINTAGE A168WG -->
+      <article class="watch-card" data-cat="vintage">
+        <div>
+          <span class="series-tag tag-vintage">VINTAGE</span>
+          <div class="watch-preview">
+            <div class="mini-case gold">
+              <div class="mini-screen">12:34:56<br/>RETRO</div>
+            </div>
+          </div>
+          <h3 class="watch-title">A168WG-9WDF Gold</h3>
+          <p class="watch-specs">Gold Ion-Plated Band • Illuminator • 7-Year Battery Life</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹5,295</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+
+      <!-- 6. VINTAGE F-91W -->
+      <article class="watch-card" data-cat="vintage">
+        <div>
+          <span class="series-tag tag-vintage">VINTAGE ICON</span>
+          <div class="watch-preview">
+            <div class="mini-case">
+              <div class="mini-screen">F-91W<br/>1989</div>
+            </div>
+          </div>
+          <h3 class="watch-title">F-91W-1DG Classic</h3>
+          <p class="watch-specs">Ultra-Light 21g Resin • Daily Alarm • 1/100-Sec Stopwatch</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹1,295</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+
+      <!-- 7. PRO TREK PRG-340 -->
+      <article class="watch-card" data-cat="protrek">
+        <div>
+          <span class="series-tag tag-protrek">PRO TREK</span>
+          <div class="watch-preview">
+            <div class="mini-case round">
+              <div class="mini-screen">ALT 1420m<br/>24°C N</div>
+            </div>
+          </div>
+          <h3 class="watch-title">PRG-340-1 Tough Solar</h3>
+          <p class="watch-specs">Triple Sensor (Altimeter, Barometer, Compass) • Bio-Based Resin</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹19,995</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+
+      <!-- 8. G-SHOCK GBD-200 -->
+      <article class="watch-card" data-cat="gshock">
+        <div>
+          <span class="series-tag tag-gshock">G-SQUAD</span>
+          <div class="watch-preview">
+            <div class="mini-case">
+              <div class="mini-screen">5.24 KM<br/>MIP LCD</div>
+            </div>
+          </div>
+          <h3 class="watch-title">GBD-200-1DR Fitness</h3>
+          <p class="watch-specs">High-Contrast MIP Display • Step Tracker • Bluetooth Training Log</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹13,995</span>
+          <a href="#collections" class="card-btn">View Specs</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CORE TECHNOLOGY SECTION -->
+  <section id="technology" class="features">
+    <div class="section-header">
+      <h2>Signature Casio Engineering</h2>
+      <p>Built on decades of Japanese horological innovation</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <h3>Hollow Core Guard</h3>
+        <p>Protects the inner module from extreme impacts and drops by floating it inside a reinforced outer shell.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Tough Solar Power</h3>
+        <p>High-efficiency solar panels convert even weak indoor fluorescent light into continuous battery power.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Multi-Band 6 & Bluetooth</h3>
+        <p>Automatically syncs atomic timekeeping signals and smartphone time zones anywhere in the world.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Triple Sensor Ver.3</h3>
+        <p>Miniaturized sensors deliver rapid readings for altitude, barometric pressure, temperature, and bearing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="about">
+    <p>&copy; 2026 CASIO Timepiece Showcase • Crafted with Pure HTML5 &amp; CSS3 Animations</p>
+  </footer>
+
+</body>
+</html>
